@@ -12,10 +12,10 @@ const pkg = JSON.parse(readFileSync(join(KIT, "package.json"), "utf8"));
 
 test("there is one CI workflow and it is not duplicated by another", () => {
   const names = workflows.map(([f]) => f).sort();
-  assert.deepEqual(names, ["ci.yml", "upstream.yml"]);
-  // only ci.yml runs on pushes and pull requests
-  const onPush = workflows.filter(([, text]) => /^ {2}(push|pull_request):/m.test(text)).map(([f]) => f);
-  assert.deepEqual(onPush, ["ci.yml"]);
+  assert.deepEqual(names, ["ci.yml", "codeql.yml", "upstream.yml"]);
+  // only ci.yml and codeql.yml run on pushes and pull requests
+  const onPush = workflows.filter(([, text]) => /^ {2}(push|pull_request):/m.test(text)).map(([f]) => f).sort();
+  assert.deepEqual(onPush, ["ci.yml", "codeql.yml"]);
 });
 
 test("every action is pinned to a full commit SHA with the version in a comment", () => {
