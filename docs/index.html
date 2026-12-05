@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenCode SuperApp | muhib-karim</title>
+  <meta name="description" content="Curated, schema-validated registry of MCP servers and 7 one-command stacks with a zero-dependency Node.js installer CLI.">
+  <meta property="og:title" content="OpenCode SuperApp">
+  <meta property="og:description" content="Curated, schema-validated registry of MCP servers and 7 one-command stacks with a zero-dependency Node.js installer CLI.">
+  <meta property="og:image" content="https://muhib-karim.github.io/opencode-superapp/assets/brand/banner.png">
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/logo.svg">
+  <style>
+    :root {
+      --bg: #F6F4EE;
+      --surface: #EAE5DA;
+      --ink: #15181C;
+      --muted: #4B5563;
+      --accent: #0E7490;
+      --accent2: #15624B;
+      --btn-fg: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-weight: 400;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .bar { height: 6px; background: var(--accent); width: 100%; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 24px 72px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .brand img { width: 40px; height: 40px; border-radius: 6px; }
+    .brand strong { font-size: 20px; font-weight: 700; }
+    .nav { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: var(--btn-fg); }
+    .hero h1 { font-size: 40px; line-height: 1.15; margin: 0 0 16px; font-weight: 700; }
+    .hero p { font-size: 20px; color: var(--muted); max-width: 760px; margin: 0 0 28px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 44px; }
+    .metric { background: var(--surface); border-radius: 6px; padding: 18px 20px; }
+    .metric strong { display: block; font-size: 20px; font-weight: 700; color: var(--ink); }
+    .metric span { display: block; font-size: 14px; color: var(--muted); margin-top: 4px; }
+    .cmd-panel { background: var(--surface); border-radius: 8px; padding: 24px; margin-bottom: 44px; }
+    .cmd-panel h2 { margin: 0 0 12px; font-size: 20px; font-weight: 700; }
+    .cmd-box { background: #15181C; color: #F6F4EE; border-radius: 6px; padding: 14px 16px; font-size: 15px; overflow-x: auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 36px; }
+    .card { background: var(--surface); border-radius: 8px; padding: 24px; }
+    .kicker { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .card h3 { margin: 0 0 12px; font-size: 20px; font-weight: 700; }
+    .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+    .card li { margin: 6px 0; }
+    .poster { width: 100%; border-radius: 8px; display: block; }
+    .footer { margin-top: 56px; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer a { color: var(--accent); text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="https://github.com/muhib-karim/opencode-superapp">
+        <img src="./assets/brand/logo.svg" alt="OpenCode SuperApp logo">
+        <strong>OpenCode SuperApp</strong>
+      </a>
+      <div class="nav">
+        <a class="btn" href="https://github.com/muhib-karim/opencode-superapp">GitHub</a>
+        <a class="btn btn-primary" href="https://github.com/muhib-karim/opencode-superapp#readme">Documentation</a>
+      </div>
+    </header>
+    <section class="hero">
+      <h1>OpenCode SuperApp</h1>
+      <p>Curated, schema-validated registry of MCP servers and 7 one-command stacks with a zero-dependency Node.js installer CLI.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/muhib-karim/opencode-superapp">View Repository</a>
+        <a class="btn" href="https://github.com/muhib-karim/opencode-superapp/releases">Releases</a>
+        <a class="btn" href="https://github.com/muhib-karim/opencode-superapp/blob/main/SECURITY.md">Security</a>
+      </div>
+    </section>
+    <section class="metrics"><div class="metric"><strong>51 MCP Servers</strong><span>Schema-validated server registry</span></div><div class="metric"><strong>7 Curated Stacks</strong><span>One-command OpenCode installs</span></div><div class="metric"><strong>Zero-Dep CLI</strong><span>Atomic merge, never writes secrets</span></div></section>
+    <section class="cmd-panel">
+      <h2>Quickstart</h2>
+      <div class="cmd-box">git clone https://github.com/muhib-karim/opencode-superapp.git &amp;&amp; cd opencode-superapp &amp;&amp; node scripts/mcp-manager.mjs list</div>
+    </section>
+    <section class="grid">
+        <div class="card">
+          <div class="kicker" style="color:#0E7490">01 CATALOG</div>
+          <h3>Curated Registry</h3>
+          <ul><li>Schema-validated JSON catalog of MCPs</li><li>7 curated role-based one-command stacks</li><li>Generated Markdown index kept in sync</li><li>Upstream availability checked in CI</li></ul>
+        </div>
+        <div class="card">
+          <div class="kicker" style="color:#15624B">02 INSTALLER</div>
+          <h3>Safe Config Merge</h3>
+          <ul><li>Zero-dependency Node.js installer CLI</li><li>Atomic writes with exact prior backup</li><li>Preserves symlinks and JSONC comments</li><li>Refuses to write plaintext API secrets</li></ul>
+        </div>
+        <div class="card">
+          <div class="kicker" style="color:#0E7490">03 VERIFY</div>
+          <h3>Strict CI Invariants</h3>
+          <ul><li>Automated tests verify README/data parity</li><li>Relative links and anchors checked in CI</li><li>All GitHub Actions pinned to commit SHAs</li><li>CodeQL scanning and MIT license</li></ul>
+        </div></section>
+    <img class="poster" src="./assets/brand/poster.png" alt="OpenCode SuperApp architecture overview">
+    <footer class="footer">
+      <span>MIT License · muhib-karim/opencode-superapp</span>
+      <span><a href="https://github.com/muhib-karim/opencode-superapp">Source</a> · <a href="https://github.com/muhib-karim/opencode-superapp/issues">Issues</a></span>
+    </footer>
+  </div>
+</body>
+</html>

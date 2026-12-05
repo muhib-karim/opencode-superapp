@@ -1,6 +1,20 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="OpenCode SuperApp banner" width="100%">
+  <img src="docs/assets/brand/banner.png" alt="OpenCode SuperApp banner" width="100%">
 </p>
+
+<!-- vet-brand-kit:start -->
+<p align="center">
+  <img src="docs/assets/brand/logo.svg" alt="OpenCode SuperApp logo" width="60" height="60">
+</p>
+
+<p align="center">
+  <a href="https://muhib-karim.github.io/opencode-superapp/"><img src="docs/assets/brand/btn-site.svg" alt="Live Homepage"></a>
+  <a href="#quick-start"><img src="docs/assets/brand/btn-quickstart.svg" alt="Quickstart"></a>
+  <a href="registry.md"><img src="docs/assets/brand/btn-registry.svg" alt="MCP Registry"></a>
+  <a href="docs/STACKS.md"><img src="docs/assets/brand/btn-stacks.svg" alt="Stacks Guide"></a>
+</p>
+<!-- vet-brand-kit:end -->
+
 
 <p align="center"><b>Curated MCP servers and one-command stacks for OpenCode</b></p>
 
@@ -26,6 +40,13 @@ Those come from [MCP (Model Context Protocol)](https://modelcontextprotocol.io) 
 **51 MCP servers** (36 local, 15 remote), grouped into **7 ready-made stacks**, plus a
 **zero-dependency Node.js CLI** that adds them to your `opencode.json` without overwriting
 anything of yours and without ever writing a secret to disk.
+
+
+<!-- vet-poster:start -->
+<p align="center">
+  <img src="docs/assets/brand/poster.png" alt="OpenCode SuperApp architecture overview" width="100%">
+</p>
+<!-- vet-poster:end -->
 
 ## Key features
 
