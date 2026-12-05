@@ -1224,5 +1224,18 @@
     "envVars": [],
     "toolsPrefix": "floo_*",
     "install": "(remote \u2014 `opencode mcp auth floo`)"
+  },
+  {
+    "id": "telo-health",
+    "title": "Telo Health MCP",
+    "description": "Query synced Apple Health sleep, exercise totals, and Health Log events. Pair from the Telo iPhone app over OAuth.",
+    "type": "remote",
+    "category": "Data",
+    "stacks": [],
+    "url": "https://api.incubator.blynkai.app/v1/health/mcp",
+    "oauth": {},
+    "envVars": [],
+    "toolsPrefix": "telo-health_*",
+    "install": "(remote — `opencode mcp auth telo-health`; [pairing guide](https://telo.blynkai.app/apple-health-mcp/))"
   }
 ]

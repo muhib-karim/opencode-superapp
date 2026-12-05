@@ -1,4 +1,4 @@
-# Registry — 51 MCP servers
+# Registry — 52 MCP servers
 
 <!-- Generated from registry.json by scripts/gen-registry-md.mjs. Do not edit by hand: run `npm run gen:registry`. -->
 
@@ -57,6 +57,7 @@ Search: Ctrl+F this file, or run `node scripts/mcp-manager.mjs search <query>`. 
 | 49 | `shadcn` | local | shadcn/ui | web-dev | — | `npx -y shadcn@latest mcp` |
 | 50 | `youtube-transcript` | local | YouTube Transcript | ai-search | — | `uvx mcp-youtube-transcript` |
 | 51 | `floo` | remote | floo | — | OAuth | (remote — `opencode mcp auth floo`) |
+| 52 | `telo-health` | remote | Telo Health MCP | — | OAuth | (remote — `opencode mcp auth telo-health`; [pairing guide](https://telo.blynkai.app/apple-health-mcp/)) |
 
 ## Notes
 
@@ -162,3 +163,5 @@ Search: Ctrl+F this file, or run `node scripts/mcp-manager.mjs search <query>`. 
   `uvx mcp-youtube-transcript` — template `templates/youtube-transcript.json`
 - **floo** (remote) — Deploy and host applications, inspect deploy status, and read app logs on floo.  
   `https://api.getfloo.com/mcp` — template `templates/floo.json`
+- **telo-health** (remote) — Query synced Apple Health sleep, exercise totals, and Health Log events. Pair from the Telo iPhone app over OAuth.  
+  `https://api.incubator.blynkai.app/v1/health/mcp` — template `templates/telo-health.json`
