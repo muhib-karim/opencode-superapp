@@ -1,4 +1,4 @@
-# Registry — 52 MCP servers
+# Registry — 53 MCP servers
 
 <!-- Generated from registry.json by scripts/gen-registry-md.mjs. Do not edit by hand: run `npm run gen:registry`. -->
 
@@ -56,8 +56,9 @@ Search: Ctrl+F this file, or run `node scripts/mcp-manager.mjs search <query>`. 
 | 48 | `obsidian` | local | Obsidian | productivity | OBSIDIAN_VAULT_PATH | `npx -y mcp-obsidian` |
 | 49 | `shadcn` | local | shadcn/ui | web-dev | — | `npx -y shadcn@latest mcp` |
 | 50 | `youtube-transcript` | local | YouTube Transcript | ai-search | — | `uvx mcp-youtube-transcript` |
-| 51 | `floo` | remote | floo | — | OAuth | (remote — `opencode mcp auth floo`) |
-| 52 | `telo-health` | remote | Telo Health MCP | — | OAuth | (remote — `opencode mcp auth telo-health`; [pairing guide](https://telo.blynkai.app/apple-health-mcp/)) |
+| 51 | `podhoc` | remote | Podhoc | — | PODHOC_API_KEY | `Hosted service; setup guide: https://podhoc.com/integrations/ai-agents/` |
+| 52 | `floo` | remote | floo | — | OAuth | (remote — `opencode mcp auth floo`) |
+| 53 | `telo-health` | remote | Telo Health MCP | — | OAuth | (remote — `opencode mcp auth telo-health`; [pairing guide](https://telo.blynkai.app/apple-health-mcp/)) |
 
 ## Notes
 
@@ -161,6 +162,8 @@ Search: Ctrl+F this file, or run `node scripts/mcp-manager.mjs search <query>`. 
   `npx -y shadcn@latest mcp` — template `templates/shadcn.json`
 - **youtube-transcript** (local) — Fetch captions/transcripts for summarization (uvx, Python).  
   `uvx mcp-youtube-transcript` — template `templates/youtube-transcript.json`
+- **podhoc** (remote) — Quote and generate a private podcast from source material with a chosen language, duration and voice. Requires Podhoc Pro and a delegated key. Generation uses credits.  
+  `https://api-ext.podhoc.com/v1/mcp` — template `templates/podhoc.json`
 - **floo** (remote) — Deploy and host applications, inspect deploy status, and read app logs on floo.  
   `https://api.getfloo.com/mcp` — template `templates/floo.json`
 - **telo-health** (remote) — Query synced Apple Health sleep, exercise totals, and Health Log events. Pair from the Telo iPhone app over OAuth.  
