@@ -33,6 +33,10 @@
     "gen:registry": "node scripts/gen-registry-md.mjs",
     "check:registry": "node scripts/gen-registry-md.mjs --check",
     "check:upstream": "node scripts/check-upstream.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "test:js": "OPENCODE_SUPERAPP_ENGINE=js node --test",
+    "build:rust": "cargo build --release --manifest-path rust/superapp-fast/Cargo.toml && cp rust/superapp-fast/target/release/libsuperapp_fast.so rust/superapp-fast/superapp_fast.node",
+    "test:rust": "cargo test --release --manifest-path rust/superapp-fast/Cargo.toml && cargo clippy --all-targets --manifest-path rust/superapp-fast/Cargo.toml -- -D warnings",
+    "bench": "node benchmarks/bench_rust_accel.mjs"
   }
 }

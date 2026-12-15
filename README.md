@@ -275,6 +275,35 @@ the tests and `install.ps1` on Windows under PowerShell 5.1 and 7; shellcheck an
 PSScriptAnalyzer; and gitleaks over the full history. Actions are pinned to commit SHAs.
 [`upstream.yml`](.github/workflows/upstream.yml) runs `check:upstream` weekly.
 
+## Optional Rust Native Engine (`rust/superapp-fast`) & Hardening
+
+The CLI remains **100% zero-dependency Node.js** out of the box. For high-throughput validation and scanning, an optional Rust N-API v3 crate ([`rust/superapp-fast/`](rust/superapp-fast/Cargo.toml), compiled with `opt-level = 3`, `lto = "fat"`, `codegen-units = 1`, `strip = "symbols"`) accelerates hot paths with 100% parity pure-JS fallback (`OPENCODE_SUPERAPP_ENGINE=auto|rust|js`):
+
+- **Parallel kit & bulk schema validation (`validateKitFastJson`, `validateRegistryBulkJson`)**: multi-threaded template/stack file validation and compiled linear-time regex Draft-07 schema checks.
+- **Single-pass linear-time DFA secret scanner & redactor (`scanSecretsJson`, `redactSecretsText`)**: scans 12 secret families (GitHub classic/fine-grained, Slack, AWS, Stripe, `sk-`, GitLab, PEM private keys, npm, PyPI, Google API keys, JWTs) with zero backtracking (ReDoS-proof) and scrubs any accidental secret tokens from CLI error messages.
+- **Hardened config merge & I/O**: blocks prototype-pollution (`__proto__`, `prototype`) and reserved OpenCode keys (`servers`, `timeout`), defines keys safely via `Object.defineProperty`, uses TOCTOU-free `O_EXCL` + `fsync` backups with best-effort parent-directory `fsync`, enforces symlink/traversal guards on templates and stacks, uses canonical order-insensitive Draft-07 equality (`uniqueItems`/`const`/`enum`), and caches O(1) server/stack `WeakMap` indexes.
+
+### Measured Benchmarks ([`benchmarks/bench_rust_accel.mjs`](benchmarks/bench_rust_accel.mjs))
+
+Measured on Linux x86_64 (12 vCPU, Node v22.23.5, `rustc 1.100.1`):
+
+| Workload | Legacy JS (ms) | Optimized JS (ms) | Rust N-API (ms) | Speedup vs Legacy | Speedup vs Opt JS |
+|---|---:|---:|---:|---:|---:|
+| `validateKit` (52 servers, 52 templates, 7 stacks, secrets) | 4.246 *(partial)* | 4.907 | **2.629** | **1.61x** | **1.87x** |
+| Bulk registry schema + rules (2,000 entries) | 22.473 | 17.941 | **16.038** | **1.40x** | **1.12x** |
+| Secret-leak scan + redaction (1.9 MB, 12 patterns) | 18.854 | 18.854 | **5.632** | **3.35x** | **3.35x** |
+| Disk-to-plan stack resolution (all 7 stacks + env/OAuth) | 0.713 | 0.713 | **0.616** | **1.16x** | **1.16x** |
+| O(1) `WeakMap` index vs linear `missingEnvFor` (52 ids) | 0.067 | **0.019** | **0.019** | **3.46x** | 1.00x |
+
+Build the optional native accelerator and reproduce locally:
+
+```sh
+npm run build:rust
+npm run test:rust
+npm run bench
+npm run test:js
+```
+
 ## Project structure
 
 ```

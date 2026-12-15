@@ -18,7 +18,7 @@ import { resolveTarget, readTarget, writeAtomic } from "./lib/config-io.mjs";
 import { JsoncError, parseJsonc, editMcpServers } from "./lib/jsonc.mjs";
 import {
   CONFIG_SCHEMA_URL, loadRegistry, loadTemplate, listStacks, stackIds, searchRegistry, missingEnvFor, mergeServers, parseArgs,
-  sameJson,
+  sameJson, getRegistryIndex, redactSecrets,
 } from "./lib/registry.mjs";
 
 const WRITE_OPTIONS = { "--config": "value", "--global": "flag", "--force": "flag", "--dry-run": "flag" };
@@ -69,7 +69,8 @@ function list(registry, stacks, args) {
   if (stack) {
     const members = stackIds(stack);
     if (!members) throw new UserError(`Unknown stack '${stack}'. Available: ${stacks.join(", ")}`);
-    rows = rows.filter((r) => members.includes(r.id));
+    const memberSet = new Set(members);
+    rows = rows.filter((r) => memberSet.has(r.id));
   }
   if (type) {
     if (!["local", "remote"].includes(type)) throw new UserError(`--type must be 'local' or 'remote' (got '${type}')`);
@@ -114,7 +115,8 @@ function install(registry, stacks, cmd, args) {
     if (!ids) throw new UserError(`Unknown stack '${name}'. Available: ${stacks.join(", ")}`);
     console.log(`Stack '${name}' expands to: ${ids.join(", ")}`);
   }
-  for (const id of ids) if (!registry.some((r) => r.id === id)) throw new UserError(`Unknown id '${id}'. Run list/search first.`);
+  const { byId } = getRegistryIndex(registry);
+  for (const id of ids) if (!byId.has(id)) throw new UserError(`Unknown id '${id}'. Run list/search first.`);
 
   const dest = resolveTarget(opts, { cwd: process.cwd(), env: process.env, home: homedir() });
   const entries = Object.fromEntries(ids.map((id) => [id, loadTemplate(id).mcp[id]]));
@@ -150,7 +152,7 @@ function install(registry, stacks, cmd, args) {
     }
     console.log("\nOpenCode resolves them via \"{env:VAR}\" placeholders (see docs/TROUBLESHOOTING.md).");
   }
-  const oauthIds = ids.filter((id) => { const e = registry.find((r) => r.id === id); return e?.type === "remote" && e?.oauth !== false && "oauth" in e; });
+  const oauthIds = ids.filter((id) => { const e = byId.get(id); return e?.type === "remote" && e?.oauth !== false && "oauth" in e; });
   if (oauthIds.length) console.log(`\nOAuth next step:\n  ${oauthIds.map((id) => `opencode mcp auth ${id}`).join("\n  ")}`);
   console.log("\nVerify: opencode mcp list");
   return 0;
@@ -172,7 +174,7 @@ function main(argv) {
 try {
   process.exitCode = main(process.argv.slice(2));
 } catch (e) {
-  if (e instanceof UserError) console.error(`error: ${e.message}`);
+  if (e instanceof UserError) console.error(`error: ${redactSecrets(e.message)}`);
   else if (process.env.DEBUG) console.error(e.stack);
   else console.error(`error: unexpected failure (${e.name}). Re-run with DEBUG=1 for details.`);
   process.exitCode = 1;

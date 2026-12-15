@@ -1,0 +1,25 @@
+[package]
+name = "superapp-fast"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Parallel bulk registry schema validator, linear-time DFA secret-leak scanner, O(1) stack resolver, and prototype-safe deterministic JSON config merger for opencode-superapp"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+napi = { version = "3", default-features = false, features = ["napi8"] }
+napi-derive = "3"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[build-dependencies]
+napi-build = "2"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"

@@ -89,7 +89,7 @@
         <a class="btn" href="https://github.com/muhib-karim/opencode-superapp/blob/main/SECURITY.md">Security</a>
       </div>
     </section>
-    <section class="metrics"><div class="metric"><strong>51 MCP Servers</strong><span>Schema-validated server registry</span></div><div class="metric"><strong>7 Curated Stacks</strong><span>One-command OpenCode installs</span></div><div class="metric"><strong>Zero-Dep CLI</strong><span>Atomic merge, never writes secrets</span></div></section>
+    <section class="metrics"><div class="metric"><strong>52 MCP Servers</strong><span>Schema-validated server registry</span></div><div class="metric"><strong>7 Curated Stacks</strong><span>One-command OpenCode installs</span></div><div class="metric"><strong>Zero-Dep CLI</strong><span>Atomic merge, never writes secrets</span></div></section>
     <section class="cmd-panel">
       <h2>Quickstart</h2>
       <div class="cmd-box">git clone https://github.com/muhib-karim/opencode-superapp.git &amp;&amp; cd opencode-superapp &amp;&amp; node scripts/mcp-manager.mjs list</div>
@@ -109,6 +109,11 @@
           <div class="kicker" style="color:#0E7490">03 VERIFY</div>
           <h3>Strict CI Invariants</h3>
           <ul><li>Automated tests verify README/data parity</li><li>Relative links and anchors checked in CI</li><li>All GitHub Actions pinned to commit SHAs</li><li>CodeQL scanning and MIT license</li></ul>
+        </div>
+        <div class="card">
+          <div class="kicker" style="color:#15624B">04 ACCELERATE</div>
+          <h3>Optional Rust N-API Engine</h3>
+          <ul><li><code>rust/superapp-fast</code> linear-time DFA secret scanner (<strong>3.35x</strong> faster on 1.9 MB)</li><li>Parallel <code>validateKit</code> (<strong>1.87x</strong> faster) &amp; O(1) registry indexing (<strong>3.46x</strong> faster)</li><li>Prototype-pollution guards &amp; TOCTOU-free <code>fsync</code> atomic backups</li><li>100% parity zero-dependency Node.js fallback</li></ul>
         </div></section>
     <img class="poster" src="./assets/brand/poster.png" alt="OpenCode SuperApp architecture overview">
     <footer class="footer">

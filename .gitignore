@@ -18,3 +18,7 @@ node_modules/
 Thumbs.db
 .vscode/
 .idea/
+
+# Rust native accelerator build outputs
+*.node
+rust/**/target/
