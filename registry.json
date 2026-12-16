@@ -41,7 +41,7 @@
   {
     "id": "github",
     "title": "GitHub",
-    "description": "Repos, issues, PRs, reviews, CI runs. Highest-token server \u2014 enable per-agent.",
+    "description": "Repos, issues, PRs, reviews, CI runs. Highest-token server — enable per-agent.",
     "type": "local",
     "category": "Dev",
     "stacks": [
@@ -313,7 +313,7 @@
     "oauth": {},
     "envVars": [],
     "toolsPrefix": "prisma_*",
-    "install": "(remote \u2014 `opencode mcp auth prisma`)"
+    "install": "(remote — `opencode mcp auth prisma`)"
   },
   {
     "id": "neon",
@@ -337,7 +337,7 @@
       }
     ],
     "toolsPrefix": "neon_*",
-    "install": "(remote \u2014 no install)"
+    "install": "(remote — no install)"
   },
   {
     "id": "playwright",
@@ -403,7 +403,7 @@
   {
     "id": "sentry",
     "title": "Sentry",
-    "description": "Query issues, releases, traces. OAuth remote \u2014 `opencode mcp auth sentry`.",
+    "description": "Query issues, releases, traces. OAuth remote — `opencode mcp auth sentry`.",
     "type": "remote",
     "category": "Observe",
     "stacks": [
@@ -413,7 +413,7 @@
     "oauth": {},
     "envVars": [],
     "toolsPrefix": "sentry_*",
-    "install": "(remote \u2014 no install; run `opencode mcp auth sentry`)"
+    "install": "(remote — no install; run `opencode mcp auth sentry`)"
   },
   {
     "id": "context7",
@@ -439,7 +439,7 @@
       }
     ],
     "toolsPrefix": "context7_*",
-    "install": "(remote \u2014 no install)"
+    "install": "(remote — no install)"
   },
   {
     "id": "gh_grep",
@@ -456,7 +456,7 @@
     "oauth": false,
     "envVars": [],
     "toolsPrefix": "gh_grep_*",
-    "install": "(remote \u2014 no install)"
+    "install": "(remote — no install)"
   },
   {
     "id": "brave-search",
@@ -534,7 +534,7 @@
       }
     ],
     "toolsPrefix": "exa_*",
-    "install": "(remote \u2014 no install)"
+    "install": "(remote — no install)"
   },
   {
     "id": "firecrawl",
@@ -559,7 +559,7 @@
       }
     ],
     "toolsPrefix": "firecrawl_*",
-    "install": "(remote \u2014 no install)"
+    "install": "(remote — no install)"
   },
   {
     "id": "fetch",
@@ -736,7 +736,7 @@
     "oauth": {},
     "envVars": [],
     "toolsPrefix": "linear_*",
-    "install": "(remote \u2014 `opencode mcp auth linear`)"
+    "install": "(remote — `opencode mcp auth linear`)"
   },
   {
     "id": "notion",
@@ -778,7 +778,7 @@
     "oauth": {},
     "envVars": [],
     "toolsPrefix": "figma_*",
-    "install": "(remote \u2014 `opencode mcp auth figma`)"
+    "install": "(remote — `opencode mcp auth figma`)"
   },
   {
     "id": "stripe",
@@ -791,7 +791,7 @@
     "oauth": {},
     "envVars": [],
     "toolsPrefix": "stripe_*",
-    "install": "(remote \u2014 `opencode mcp auth stripe`)"
+    "install": "(remote — `opencode mcp auth stripe`)"
   },
   {
     "id": "vercel",
@@ -806,7 +806,7 @@
     "oauth": {},
     "envVars": [],
     "toolsPrefix": "vercel_*",
-    "install": "(remote \u2014 `opencode mcp auth vercel`)"
+    "install": "(remote — `opencode mcp auth vercel`)"
   },
   {
     "id": "netlify",
@@ -1081,7 +1081,7 @@
       }
     ],
     "toolsPrefix": "datadog_*",
-    "install": "(remote \u2014 no install)"
+    "install": "(remote — no install)"
   },
   {
     "id": "atlassian-jira",
@@ -1096,7 +1096,7 @@
     "oauth": {},
     "envVars": [],
     "toolsPrefix": "atlassian-jira_*",
-    "install": "(remote \u2014 `opencode mcp auth atlassian-jira`)"
+    "install": "(remote — `opencode mcp auth atlassian-jira`)"
   },
   {
     "id": "atlassian-confluence",
@@ -1111,7 +1111,7 @@
     "oauth": {},
     "envVars": [],
     "toolsPrefix": "atlassian-confluence_*",
-    "install": "(remote \u2014 `opencode mcp auth atlassian-confluence`)"
+    "install": "(remote — `opencode mcp auth atlassian-confluence`)"
   },
   {
     "id": "google-drive",
@@ -1223,7 +1223,7 @@
     "oauth": {},
     "envVars": [],
     "toolsPrefix": "floo_*",
-    "install": "(remote \u2014 `opencode mcp auth floo`)"
+    "install": "(remote — `opencode mcp auth floo`)"
   },
   {
     "id": "telo-health",
@@ -1237,5 +1237,18 @@
     "envVars": [],
     "toolsPrefix": "telo-health_*",
     "install": "(remote — `opencode mcp auth telo-health`; [pairing guide](https://telo.blynkai.app/apple-health-mcp/))"
+  },
+  {
+    "id": "health-vietnam",
+    "title": "Health Vietnam MCP",
+    "description": "Free zero-auth remote MCP server exposing 37 evidence-based clinical & nutrition calculators (CKD-EPI 2021, HbA1c, FIB-4, WHO Asia-Pacific) in 8 languages. Non-diagnostic.",
+    "type": "remote",
+    "category": "Data",
+    "stacks": [],
+    "url": "https://healthvietnam.com/mcp",
+    "oauth": false,
+    "envVars": [],
+    "toolsPrefix": "health-vietnam_*",
+    "install": "(remote — no install; [docs](https://github.com/healthvietnam/healthvietnam.com))"
   }
 ]

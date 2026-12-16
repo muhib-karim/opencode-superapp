@@ -1,4 +1,4 @@
-# Registry — 52 MCP servers
+# Registry — 53 MCP servers
 
 <!-- Generated from registry.json by scripts/gen-registry-md.mjs. Do not edit by hand: run `npm run gen:registry`. -->
 
@@ -58,6 +58,7 @@ Search: Ctrl+F this file, or run `node scripts/mcp-manager.mjs search <query>`. 
 | 50 | `youtube-transcript` | local | YouTube Transcript | ai-search | — | `uvx mcp-youtube-transcript` |
 | 51 | `floo` | remote | floo | — | OAuth | (remote — `opencode mcp auth floo`) |
 | 52 | `telo-health` | remote | Telo Health MCP | — | OAuth | (remote — `opencode mcp auth telo-health`; [pairing guide](https://telo.blynkai.app/apple-health-mcp/)) |
+| 53 | `health-vietnam` | remote | Health Vietnam MCP | — | — | `(remote — no install; [docs](https://github.com/healthvietnam/healthvietnam.com))` |
 
 ## Notes
 
@@ -165,3 +166,5 @@ Search: Ctrl+F this file, or run `node scripts/mcp-manager.mjs search <query>`. 
   `https://api.getfloo.com/mcp` — template `templates/floo.json`
 - **telo-health** (remote) — Query synced Apple Health sleep, exercise totals, and Health Log events. Pair from the Telo iPhone app over OAuth.  
   `https://api.incubator.blynkai.app/v1/health/mcp` — template `templates/telo-health.json`
+- **health-vietnam** (remote) — Free zero-auth remote MCP server exposing 37 evidence-based clinical & nutrition calculators (CKD-EPI 2021, HbA1c, FIB-4, WHO Asia-Pacific) in 8 languages. Non-diagnostic.  
+  `https://healthvietnam.com/mcp` — template `templates/health-vietnam.json`
