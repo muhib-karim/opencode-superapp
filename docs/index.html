@@ -3,132 +3,900 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OpenCode SuperApp | muhib-karim</title>
-  <meta name="description" content="Curated, schema-validated registry of MCP servers and 7 one-command stacks with a zero-dependency Node.js installer CLI.">
-  <meta property="og:title" content="OpenCode SuperApp">
-  <meta property="og:description" content="Curated, schema-validated registry of MCP servers and 7 one-command stacks with a zero-dependency Node.js installer CLI.">
+  <title>OpenCode SuperApp — MCP Registry Architectural Sheet</title>
+  <meta name="description" content="Schema-validated registry of 55 MCP servers (36 local, 19 remote) and 7 one-command stacks with a zero-dependency Node.js installer CLI.">
+  <meta property="og:title" content="OpenCode SuperApp — MCP Registry Architectural Sheet">
+  <meta property="og:description" content="Schema-validated registry of 55 MCP servers and 7 one-command stacks for OpenCode.">
   <meta property="og:image" content="https://muhib-karim.github.io/opencode-superapp/assets/brand/banner.png">
   <link rel="icon" type="image/svg+xml" href="./assets/brand/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F6F4EE;
-      --surface: #EAE5DA;
-      --ink: #15181C;
-      --muted: #4B5563;
-      --accent: #0E7490;
-      --accent2: #15624B;
-      --btn-fg: #FFFFFF;
+      color-scheme: light;
+      --canvas: #f7f7f5;
+      --surface: #ffffff;
+      --inset: #efefea;
+      --code-bg: #111417;
+      --code-fg: #f3f4f6;
+      --hairline: #dfdfd9;
+      --hairline-strong: #c6c6be;
+      --ink: #141618;
+      --body: #464a50;
+      --muted: #64686e;
+      --accent: #0b6e7d;
+      --accent-soft: #e8f4f6;
+      --emerald: #146c43;
+      --emerald-soft: #eaf5ef;
+      --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
-    * { box-sizing: border-box; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: 'Noto Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-      font-weight: 400;
-      background: var(--bg);
+      font-family: var(--font-sans);
+      background: var(--canvas);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-    .bar { height: 6px; background: var(--accent); width: 100%; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 24px 72px; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-    .brand img { width: 40px; height: 40px; border-radius: 6px; }
-    .brand strong { font-size: 20px; font-weight: 700; }
-    .nav { display: flex; gap: 12px; flex-wrap: wrap; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header (Swiss Drafting Title Plate) */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .topbar-inner {
+      min-height: 60px;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      max-width: 100%;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img { width: 28px; height: 28px; border-radius: 4px; display: block; }
+    .sheet-code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      border-left: 1px solid var(--hairline-strong);
+      padding-left: 10px;
+      white-space: nowrap;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+    .nav-link { color: var(--body); }
+    .nav-link:hover { color: var(--ink); }
+    .nav-sep { color: var(--hairline-strong); user-select: none; }
     .btn {
-      display: inline-block;
-      padding: 10px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 120ms var(--ease), border-color 120ms var(--ease);
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--inset); text-decoration: none; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #095965; border-color: #095965; }
+
+    /* Hero + Blueprint Title-Block Spec */
+    .hero {
+      padding: 44px 0 40px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(30px, 3.8vw, 40px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+    .lead {
+      font-size: 15.5px;
+      color: var(--body);
+      max-width: 56ch;
+      margin-bottom: 22px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+    }
+    .hero-text-link {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--body);
+    }
+    .hero-text-link:hover { color: var(--ink); }
+
+    /* CAD Title-Block Ledger (2x2 stamp, distinct from 4-cell KPI banners) */
+    .title-block {
+      border: 1px solid var(--hairline-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .title-block-head {
+      padding: 8px 14px;
+      background: var(--inset);
+      border-bottom: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .title-block-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--hairline);
+    }
+    .tb-cell {
+      background: var(--surface);
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+    .tb-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      margin-top: 3px;
+      display: block;
+    }
+    .tb-sub {
+      font-size: 12px;
+      color: var(--body);
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* Sections */
+    .section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .section-head h2 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .section-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Interactive Stack Explorer */
+    .stack-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: 1px;
+      background: var(--hairline);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .stack-list {
+      background: var(--inset);
+      display: flex;
+      flex-direction: column;
+    }
+    .stack-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--hairline);
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      transition: background-color 120ms var(--ease);
+    }
+    .stack-btn:last-child { border-bottom: 0; }
+    .stack-btn:hover { background: #e6e6e0; }
+    .stack-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .stack-btn.active .stack-btn-desc {
+      color: rgba(255, 255, 255, 0.84);
+    }
+    .stack-btn-name {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .stack-btn-desc {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .stack-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: #095965;
+      background: #dfecee;
+      padding: 2px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .stack-btn.active .stack-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .stack-detail {
+      background: var(--surface);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+    .stack-detail-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .stack-detail h3 {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 500;
+    }
+    .stack-detail p {
+      font-size: 14px;
+      color: var(--body);
+      margin-top: 4px;
+    }
+    .cli-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 10px 12px 10px 16px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .cli-box code {
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 2px;
+    }
+    .cli-copy-btn {
+      flex-shrink: 0;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #1c2228;
+      color: #f3f4f6;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 120ms var(--ease), border-color 120ms var(--ease);
+    }
+    .cli-copy-btn:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .server-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .server-chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--canvas);
+      color: var(--ink);
+    }
+    .copy-msg {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--emerald);
+      min-height: 18px;
+    }
+
+    /* Category Distribution Matrix + Benchmarks */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .table-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .panel-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--inset);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .panel-head span {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--hairline);
+    }
+    .cat-cell {
+      background: var(--surface);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+    }
+    .cat-name { color: var(--body); }
+    .cat-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th, td { padding: 10px 14px; border-bottom: 1px solid var(--hairline); }
+    th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      background: var(--canvas);
+    }
+    tr:last-child td { border-bottom: 0; }
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    td code { font-family: var(--font-mono); font-size: 12.5px; }
+    .speedup { color: var(--accent); font-weight: 500; }
+
+    /* Hairline Architectural Specification List (replaces symmetrical 3-card block) */
+    .spec-ledger {
+      border-top: 1px solid var(--hairline);
+    }
+    .spec-row {
+      display: grid;
+      grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+      gap: 8px 32px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--hairline);
+      align-items: baseline;
+    }
+    .spec-key {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+    .spec-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .spec-desc {
+      font-size: 13.5px;
+      color: var(--body);
+      max-width: 72ch;
+    }
+    .spec-desc code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--inset);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    footer {
+      padding: 32px 0 48px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+    .support-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border: 1px solid var(--hairline-strong);
       border-radius: 4px;
       background: var(--surface);
       color: var(--ink);
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
+      font-weight: 500;
     }
-    .btn-primary { background: var(--accent); color: var(--btn-fg); }
-    .hero h1 { font-size: 40px; line-height: 1.15; margin: 0 0 16px; font-weight: 700; }
-    .hero p { font-size: 20px; color: var(--muted); max-width: 760px; margin: 0 0 28px; }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
-    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 44px; }
-    .metric { background: var(--surface); border-radius: 6px; padding: 18px 20px; }
-    .metric strong { display: block; font-size: 20px; font-weight: 700; color: var(--ink); }
-    .metric span { display: block; font-size: 14px; color: var(--muted); margin-top: 4px; }
-    .cmd-panel { background: var(--surface); border-radius: 8px; padding: 24px; margin-bottom: 44px; }
-    .cmd-panel h2 { margin: 0 0 12px; font-size: 20px; font-weight: 700; }
-    .cmd-box { background: #15181C; color: #F6F4EE; border-radius: 6px; padding: 14px 16px; font-size: 15px; overflow-x: auto; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 36px; }
-    .card { background: var(--surface); border-radius: 8px; padding: 24px; }
-    .kicker { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
-    .card h3 { margin: 0 0 12px; font-size: 20px; font-weight: 700; }
-    .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
-    .card li { margin: 6px 0; }
-    .poster { width: 100%; border-radius: 8px; display: block; }
-    .footer { margin-top: 56px; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    .footer a { color: var(--accent); text-decoration: none; font-weight: 700; }
+    .support-link:hover { border-color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 920px) {
+      .hero-top, .stack-layout, .two-col { grid-template-columns: 1fr; }
+      .spec-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+    @media (max-width: 720px) {
+      .topbar-inner {
+        height: auto;
+        min-height: 60px;
+        padding: 12px 0;
+        flex-wrap: wrap;
+      }
+      .nav { width: 100%; flex-wrap: wrap; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      .cat-grid { grid-template-columns: 1fr; }
+      .stack-detail { padding: 16px; }
+      .table-scroll table, .table-scroll thead, .table-scroll tbody, .table-scroll tr, .table-scroll td {
+        display: block;
+        width: 100%;
+      }
+      .table-scroll thead { display: none; }
+      .table-scroll tbody tr {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .table-scroll tbody tr:last-child { border-bottom: 0; }
+      .table-scroll td {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        padding: 4px 0;
+        border-bottom: 1px solid var(--hairline);
+        text-align: right;
+      }
+      .table-scroll td:first-child {
+        display: block;
+        text-align: left;
+        padding-bottom: 6px;
+        font-weight: 500;
+      }
+      .table-scroll td:last-child { border-bottom: 0; padding-bottom: 0; }
+      .table-scroll td:not(:first-child)::before {
+        content: attr(data-label);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--muted);
+        text-align: left;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="bar"></div>
-  <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="https://github.com/muhib-karim/opencode-superapp">
-        <img src="./assets/brand/logo.svg" alt="OpenCode SuperApp logo">
-        <strong>OpenCode SuperApp</strong>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="https://github.com/muhib-karim/opencode-superapp" target="_blank" rel="noopener noreferrer">
+        <img src="./assets/brand/logo.svg" alt="OpenCode SuperApp mark">
+        <span>OpenCode SuperApp</span>
+        <span class="sheet-code">SHEET A-01 · v1.0.0</span>
       </a>
-      <div class="nav">
-        <a class="btn" href="https://github.com/muhib-karim/opencode-superapp">GitHub</a>
-        <a class="btn btn-primary" href="https://github.com/muhib-karim/opencode-superapp#readme">Documentation</a>
-      </div>
-    </header>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link" href="#stacks">stacks</a>
+        <span class="nav-sep" aria-hidden="true">/</span>
+        <a class="nav-link" href="https://github.com/muhib-karim/opencode-superapp/blob/main/registry.md" target="_blank" rel="noopener noreferrer">registry.md</a>
+        <span class="nav-sep" aria-hidden="true">/</span>
+        <a class="nav-link" href="https://muhibkarim.me/" target="_blank" rel="noopener noreferrer">muhibkarim.me</a>
+        <a class="btn btn-primary" href="https://github.com/muhib-karim/opencode-superapp" target="_blank" rel="noopener noreferrer">GitHub -&gt;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
     <section class="hero">
-      <h1>OpenCode SuperApp</h1>
-      <p>Curated, schema-validated registry of MCP servers and 7 one-command stacks with a zero-dependency Node.js installer CLI.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/muhib-karim/opencode-superapp">View Repository</a>
-        <a class="btn" href="https://github.com/muhib-karim/opencode-superapp/releases">Releases</a>
-        <a class="btn" href="https://github.com/muhib-karim/opencode-superapp/blob/main/SECURITY.md">Security</a>
+      <div class="wrap">
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow">mcp-registry · schema-validated opencode.json installer</p>
+            <h1>55 MCP servers and 7 curated stacks in one atomic CLI.</h1>
+            <p class="lead">
+              Add Model Context Protocol tools to OpenCode without hand-editing JSON, overwriting existing servers, or writing plaintext API keys to disk. Zero npm runtime dependencies.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#stacks">Inspect 7 Stacks</a>
+              <a class="hero-text-link" href="https://github.com/muhib-karim/opencode-superapp/blob/main/docs/STACKS.md" target="_blank" rel="noopener noreferrer">docs/STACKS.md</a>
+              <span class="nav-sep" aria-hidden="true">/</span>
+              <a class="hero-text-link" href="https://github.com/muhib-karim/opencode-superapp/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>
+            </div>
+          </div>
+
+          <div class="title-block" aria-label="Registry drawing specification block">
+            <div class="title-block-head">
+              <span>SPECIFICATION STAMP</span>
+              <span>registry.json</span>
+            </div>
+            <div class="title-block-grid">
+              <div class="tb-cell">
+                <span class="kpi-label">SERVERS</span>
+                <span class="tb-val">55</span>
+                <span class="tb-sub">36 local · 19 remote</span>
+              </div>
+              <div class="tb-cell">
+                <span class="kpi-label">STACKS</span>
+                <span class="tb-val">7</span>
+                <span class="tb-sub">Atomic JSONC merge</span>
+              </div>
+              <div class="tb-cell">
+                <span class="kpi-label">RUNTIME DEPS</span>
+                <span class="tb-val">0</span>
+                <span class="tb-sub">Node.js &gt;= 18 stdlib</span>
+              </div>
+              <div class="tb-cell">
+                <span class="kpi-label">RUST DFA</span>
+                <span class="tb-val">3.35x</span>
+                <span class="tb-sub">superapp-fast N-API</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="metrics"><div class="metric"><strong>55 MCP Servers</strong><span>Schema-validated server registry</span></div><div class="metric"><strong>7 Curated Stacks</strong><span>One-command OpenCode installs</span></div><div class="metric"><strong>Zero-Dep CLI</strong><span>Atomic merge, never writes secrets</span></div></section>
-    <section class="cmd-panel">
-      <h2>Quickstart</h2>
-      <div class="cmd-box">git clone https://github.com/muhib-karim/opencode-superapp.git &amp;&amp; cd opencode-superapp &amp;&amp; node scripts/mcp-manager.mjs list</div>
+
+    <section class="section" id="stacks">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>One-command stack matrix</h2>
+          <span class="section-meta">Select a bundle from stacks/*.json to inspect included servers and CLI command</span>
+        </div>
+
+        <div class="stack-layout">
+          <div class="stack-list" role="tablist" aria-label="Curated MCP Stacks">
+            <button type="button" role="tab" aria-selected="true" class="stack-btn active" data-stack="superapp">
+              <span><span class="stack-btn-name">superapp</span><span class="stack-btn-desc">Zero-API-key essentials</span></span>
+              <span class="stack-count">8</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="stack-btn" data-stack="web-dev">
+              <span><span class="stack-btn-name">web-dev</span><span class="stack-btn-desc">Full-stack apps &amp; browsers</span></span>
+              <span class="stack-count">14</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="stack-btn" data-stack="data-analysis">
+              <span><span class="stack-btn-name">data-analysis</span><span class="stack-btn-desc">SQL/NoSQL &amp; memory</span></span>
+              <span class="stack-count">10</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="stack-btn" data-stack="devops">
+              <span><span class="stack-btn-name">devops</span><span class="stack-btn-desc">Containers, IaC, clouds</span></span>
+              <span class="stack-count">12</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="stack-btn" data-stack="ai-search">
+              <span><span class="stack-btn-name">ai-search</span><span class="stack-btn-desc">Live web &amp; docs grounding</span></span>
+              <span class="stack-count">10</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="stack-btn" data-stack="productivity">
+              <span><span class="stack-btn-name">productivity</span><span class="stack-btn-desc">Tickets, docs, chat</span></span>
+              <span class="stack-count">9</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="stack-btn" data-stack="testing">
+              <span><span class="stack-btn-name">testing</span><span class="stack-btn-desc">Browser QA &amp; devtools</span></span>
+              <span class="stack-count">7</span>
+            </button>
+          </div>
+
+          <div class="stack-detail">
+            <div>
+              <h3 id="stackTitle">stacks/superapp.json</h3>
+              <p id="stackSummary">Zero-API-key essentials: filesystem, knowledge graph, reasoning, live docs, GitHub code grep, and Playwright browser automation.</p>
+            </div>
+            <div class="cli-box">
+              <code id="stackCli">node scripts/mcp-manager.mjs stack superapp</code>
+              <button type="button" class="cli-copy-btn" id="copyStackBtn">Copy</button>
+            </div>
+            <div class="copy-msg" id="copyMsg" aria-live="polite"></div>
+            <div>
+              <span class="kpi-label" style="margin-bottom: 10px;">INCLUDED SERVERS</span>
+              <div class="server-chips" id="serverChips"></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
-    <section class="grid">
-        <div class="card">
-          <div class="kicker" style="color:#0E7490">01 CATALOG</div>
-          <h3>Curated Registry</h3>
-          <ul><li>Schema-validated JSON catalog of MCPs</li><li>7 curated role-based one-command stacks</li><li>Generated Markdown index kept in sync</li><li>Upstream availability checked in CI</li></ul>
+
+    <section class="section">
+      <div class="wrap two-col">
+        <div class="panel">
+          <div class="panel-head">
+            Category matrix (registry.json)
+            <span>15 domains · 55 entries</span>
+          </div>
+          <div class="cat-grid">
+            <div class="cat-cell"><span class="cat-name">Data</span><span class="cat-num">11</span></div>
+            <div class="cat-cell"><span class="cat-name">Cloud</span><span class="cat-num">7</span></div>
+            <div class="cat-cell"><span class="cat-name">PM</span><span class="cat-num">6</span></div>
+            <div class="cat-cell"><span class="cat-name">Core</span><span class="cat-num">5</span></div>
+            <div class="cat-cell"><span class="cat-name">Search</span><span class="cat-num">4</span></div>
+            <div class="cat-cell"><span class="cat-name">Test</span><span class="cat-num">3</span></div>
+            <div class="cat-cell"><span class="cat-name">Observe</span><span class="cat-num">3</span></div>
+            <div class="cat-cell"><span class="cat-name">DevOps</span><span class="cat-num">3</span></div>
+            <div class="cat-cell"><span class="cat-name">Dev</span><span class="cat-num">2</span></div>
+            <div class="cat-cell"><span class="cat-name">Docs</span><span class="cat-num">2</span></div>
+            <div class="cat-cell"><span class="cat-name">AI</span><span class="cat-num">2</span></div>
+            <div class="cat-cell"><span class="cat-name">Comms</span><span class="cat-num">2</span></div>
+            <div class="cat-cell"><span class="cat-name">Design</span><span class="cat-num">2</span></div>
+            <div class="cat-cell"><span class="cat-name">Media</span><span class="cat-num">2</span></div>
+            <div class="cat-cell"><span class="cat-name">Payments</span><span class="cat-num">1</span></div>
+          </div>
         </div>
-        <div class="card">
-          <div class="kicker" style="color:#15624B">02 INSTALLER</div>
-          <h3>Safe Config Merge</h3>
-          <ul><li>Zero-dependency Node.js installer CLI</li><li>Atomic writes with exact prior backup</li><li>Preserves symlinks and JSONC comments</li><li>Refuses to write plaintext API secrets</li></ul>
+
+        <div class="panel">
+          <div class="panel-head">
+            Rust N-API engine (superapp-fast)
+            <span>100% pure-JS parity</span>
+          </div>
+          <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Workload</th>
+                <th class="num">Legacy JS</th>
+                <th class="num">Rust N-API</th>
+                <th class="num">Speedup</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Workload"><code>scanSecretsJson</code> (1.9 MB, 12 patterns)</td>
+                <td class="num" data-label="Legacy JS">18.854 ms</td>
+                <td class="num" data-label="Rust N-API">5.632 ms</td>
+                <td class="num speedup" data-label="Speedup">3.35x</td>
+              </tr>
+              <tr>
+                <td data-label="Workload"><code>validateKit</code> (templates &amp; stacks)</td>
+                <td class="num" data-label="Legacy JS">4.907 ms</td>
+                <td class="num" data-label="Rust N-API">2.629 ms</td>
+                <td class="num speedup" data-label="Speedup">1.87x</td>
+              </tr>
+              <tr>
+                <td data-label="Workload"><code>WeakMap</code> index vs linear scan</td>
+                <td class="num" data-label="Legacy JS">0.067 ms</td>
+                <td class="num" data-label="Rust N-API">0.019 ms</td>
+                <td class="num speedup" data-label="Speedup">3.46x</td>
+              </tr>
+              <tr>
+                <td data-label="Workload">Bulk Draft-07 schema (2,000 entries)</td>
+                <td class="num" data-label="Legacy JS">22.473 ms</td>
+                <td class="num" data-label="Rust N-API">16.038 ms</td>
+                <td class="num speedup" data-label="Speedup">1.40x</td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
         </div>
-        <div class="card">
-          <div class="kicker" style="color:#0E7490">03 VERIFY</div>
-          <h3>Strict CI Invariants</h3>
-          <ul><li>Automated tests verify README/data parity</li><li>Relative links and anchors checked in CI</li><li>All GitHub Actions pinned to commit SHAs</li><li>CodeQL scanning and MIT license</li></ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Installer safety contract</h2>
+          <span class="section-meta">Verified by node:test suite &amp; JSON Schema</span>
         </div>
-        <div class="card">
-          <div class="kicker" style="color:#15624B">04 ACCELERATE</div>
-          <h3>Optional Rust N-API Engine</h3>
-          <ul><li><code>rust/superapp-fast</code> linear-time DFA secret scanner (<strong>3.35x</strong> faster on 1.9 MB)</li><li>Parallel <code>validateKit</code> (<strong>1.87x</strong> faster) &amp; O(1) registry indexing (<strong>3.46x</strong> faster)</li><li>Prototype-pollution guards &amp; TOCTOU-free <code>fsync</code> atomic backups</li><li>100% parity zero-dependency Node.js fallback</li></ul>
-        </div></section>
-    <img class="poster" src="./assets/brand/poster.png" alt="OpenCode SuperApp architecture overview">
-    <footer class="footer">
-      <span>MIT License · muhib-karim/opencode-superapp</span>
-      <span><a href="https://github.com/muhib-karim/opencode-superapp">Source</a> · <a href="https://github.com/muhib-karim/opencode-superapp/issues">Issues</a></span>
-    <div style="width:100%;display:flex;justify-content:center;margin-top:10px"><a href="https://buymeacoffee.com/muhib.karim" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;background:#FFDD00;color:#0B1320;font-weight:700;padding:8px 14px;border-radius:8px;text-decoration:none;font-size:13px;line-height:1.2;border:1px solid #E5C100"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg><span>Buy Me a Coffee</span></a></div>
-<!-- REPO_BADGES_BAR:START -->
-<div class="repo-badges-bar" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:14px auto 8px;width:100%">
-  <a href="https://github.com/muhib-karim/opencode-superapp/stargazers" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/stars/muhib-karim/opencode-superapp?style=for-the-badge&color=FBBF24&label=Stars" alt="GitHub Stars" style="height:26px"></a>
-  <a href="https://github.com/muhib-karim/opencode-superapp/network/members" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/forks/muhib-karim/opencode-superapp?style=for-the-badge&color=38BDF8&label=Forks" alt="GitHub Forks" style="height:26px"></a>
-  <a href="https://github.com/muhib-karim/opencode-superapp/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/license/muhib-karim/opencode-superapp?style=for-the-badge&color=A78BFA&label=License" alt="License" style="height:26px"></a>
-  <a href="https://buymeacoffee.com/muhib.karim" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=071222&labelColor=0B192E" alt="Buy Me a Coffee" style="height:26px"></a>
-</div>
-<!-- REPO_BADGES_BAR:END -->
-</footer>
-  </div>
+        <dl class="spec-ledger">
+          <div class="spec-row">
+            <dt class="spec-key">IN-PLACE JSONC</dt>
+            <dd>
+              <div class="spec-title">Comments and user customizations stay intact</div>
+              <p class="spec-desc">Splices new <code>mcp.&lt;id&gt;</code> entries into <code>opencode.json</code> or <code>opencode.jsonc</code> without disturbing comments, key order, or existing overrides unless <code>--force</code> is passed.</p>
+            </dd>
+          </div>
+          <div class="spec-row">
+            <dt class="spec-key">SECRET HYGIENE</dt>
+            <dd>
+              <div class="spec-title">Placeholders only on disk</div>
+              <p class="spec-desc">Writes <code>{env:VAR}</code> tokens and prints shell export hints. Both the schema validator and the linear-time DFA scanner reject literal API tokens.</p>
+            </dd>
+          </div>
+          <div class="spec-row">
+            <dt class="spec-key">ATOMIC BACKUPS</dt>
+            <dd>
+              <div class="spec-title">O_EXCL + fsync recovery</div>
+              <p class="spec-desc">Backs up existing configs to incremental <code>.bak</code> files and writes via temporary-file atomic rename with prototype-pollution and symlink guards.</p>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>OpenCode SuperApp v1.0.0 · MIT License · <a href="https://muhibkarim.me/" target="_blank" rel="noopener noreferrer" style="color: var(--ink);">muhibkarim.me</a></span>
+      <div class="footer-links">
+        <a href="https://muhibkarim.me/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        <a href="https://github.com/muhib-karim/opencode-superapp" target="_blank" rel="noopener noreferrer">Source</a>
+        <a href="https://github.com/muhib-karim/opencode-superapp/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/muhib-karim/opencode-superapp/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://buymeacoffee.com/muhib.karim" class="support-link" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STACKS = {
+      superapp: {
+        summary: 'Zero-API-key essentials: filesystem, knowledge graph, reasoning, live docs, GitHub code grep, and Playwright browser automation.',
+        servers: ['filesystem', 'memory', 'sequential-thinking', 'fetch', 'time', 'context7', 'gh_grep', 'playwright']
+      },
+      'web-dev': {
+        summary: 'Full-stack web development: local git, GitHub, browsers, Figma, Vercel, Netlify, shadcn, Supabase, and live documentation.',
+        servers: ['filesystem', 'git', 'github', 'fetch', 'playwright', 'puppeteer', 'chrome-devtools', 'figma', 'vercel', 'netlify', 'shadcn', 'context7', 'gh_grep', 'supabase']
+      },
+      'data-analysis': {
+        summary: 'Relational, document, and serverless databases paired with sequential analysis and persistent memory.',
+        servers: ['postgres', 'sqlite', 'mysql', 'mongodb', 'redis', 'supabase', 'prisma', 'neon', 'sequential-thinking', 'memory']
+      },
+      devops: {
+        summary: 'Containers, Kubernetes, Terraform, cloud providers, observability dashboards, and error monitoring.',
+        servers: ['docker', 'kubernetes', 'terraform', 'aws-docs', 'azure', 'cloudflare', 'digitalocean', 'grafana', 'datadog', 'sentry', 'github', 'gitlab']
+      },
+      'ai-search': {
+        summary: 'Grounded live web search, page extraction, library docs, GitHub code lookup, and transcript indexing.',
+        servers: ['brave-search', 'tavily', 'exa', 'firecrawl', 'fetch', 'context7', 'gh_grep', 'sequential-thinking', 'memory', 'youtube-transcript']
+      },
+      productivity: {
+        summary: 'Team communication, issue tracking, wikis, cloud drive, and local Obsidian knowledge bases.',
+        servers: ['slack', 'discord', 'linear', 'notion', 'atlassian-jira', 'atlassian-confluence', 'google-drive', 'obsidian', 'time']
+      },
+      testing: {
+        summary: 'Automated browser QA, Chrome DevTools inspection, scraping, and MCP protocol reference testing.',
+        servers: ['playwright', 'puppeteer', 'chrome-devtools', 'firecrawl', 'everything', 'time', 'fetch']
+      }
+    };
+
+    let currentStack = 'superapp';
+    const titleEl = document.getElementById('stackTitle');
+    const summaryEl = document.getElementById('stackSummary');
+    const cliEl = document.getElementById('stackCli');
+    const chipsEl = document.getElementById('serverChips');
+    const copyMsgEl = document.getElementById('copyMsg');
+
+    function renderStack(id) {
+      currentStack = id;
+      const spec = STACKS[id];
+      titleEl.textContent = `stacks/${id}.json`;
+      summaryEl.textContent = spec.summary;
+      cliEl.textContent = `node scripts/mcp-manager.mjs stack ${id}`;
+      chipsEl.innerHTML = '';
+      spec.servers.forEach((srv) => {
+        const span = document.createElement('span');
+        span.className = 'server-chip';
+        span.textContent = srv;
+        chipsEl.appendChild(span);
+      });
+      document.querySelectorAll('.stack-btn').forEach((btn) => {
+        const active = btn.dataset.stack === id;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      copyMsgEl.textContent = '';
+    }
+
+    document.querySelectorAll('.stack-btn').forEach((btn) => {
+      btn.addEventListener('click', () => renderStack(btn.dataset.stack));
+    });
+
+    document.getElementById('copyStackBtn').addEventListener('click', async () => {
+      const cmd = `node scripts/mcp-manager.mjs stack ${currentStack}`;
+      try {
+        await navigator.clipboard.writeText(cmd);
+        copyMsgEl.textContent = `Copied: ${cmd}`;
+      } catch {
+        copyMsgEl.textContent = 'Copy the command above.';
+      }
+    });
+
+    renderStack('superapp');
+  </script>
 </body>
 </html>
