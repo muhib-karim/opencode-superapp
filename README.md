@@ -27,7 +27,9 @@
   <a href="docs/STACKS.md"><img src="https://img.shields.io/badge/stacks-7-green" alt="7 stacks"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/node-%3E%3D18-brightgreen" alt="Node >= 18"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="Zero dependencies"></a>
-  <a href="https://ko-fi.com/ai_dev_2024"><img src="https://img.shields.io/badge/Ko--fi-Buy_me_a_coffee-F16061?logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
+  <a href="https://github.com/muhib-karim/opencode-superapp/stargazers"><img src="https://img.shields.io/github/stars/muhib-karim/opencode-superapp?style=for-the-badge&color=FBBF24&label=Stars" alt="GitHub Stars"></a>
+  <a href="https://github.com/muhib-karim/opencode-superapp/network/members"><img src="https://img.shields.io/github/forks/muhib-karim/opencode-superapp?style=for-the-badge&color=38BDF8&label=Forks" alt="GitHub Forks"></a>
+  <a href="https://buymeacoffee.com/muhib.karim"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=071222&labelColor=0B192E" alt="Buy Me a Coffee"></a>
 </p>
 
 [OpenCode](https://opencode.ai) is an AI coding agent for the terminal that works
@@ -349,7 +351,14 @@ Please redact all secrets in bug reports. Security issues: [SECURITY.md](SECURIT
 
 ## Support
 
-If this kit helped you, you can [buy me a coffee on Ko-fi](https://ko-fi.com/ai_dev_2024).
+<p align="center">
+  If <strong>OpenCode SuperApp</strong> saves you time, consider supporting ongoing development:
+</p>
+<p align="center">
+  <a href="https://buymeacoffee.com/muhib.karim" target="_blank" rel="noopener noreferrer">
+    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="48">
+  </a>
+</p>
 
 ## License
 
