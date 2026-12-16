@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "revenue-scout": {
+      "enabled": true,
+      "type": "remote",
+      "url": "https://revenuescout.ai/api/mcp",
+      "oauth": {}
+    }
+  }
+}

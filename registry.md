@@ -1,4 +1,4 @@
-# Registry — 54 MCP servers
+# Registry — 55 MCP servers
 
 <!-- Generated from registry.json by scripts/gen-registry-md.mjs. Do not edit by hand: run `npm run gen:registry`. -->
 
@@ -60,6 +60,7 @@ Search: Ctrl+F this file, or run `node scripts/mcp-manager.mjs search <query>`. 
 | 52 | `floo` | remote | floo | — | OAuth | (remote — `opencode mcp auth floo`) |
 | 53 | `telo-health` | remote | Telo Health MCP | — | OAuth | (remote — `opencode mcp auth telo-health`; [pairing guide](https://telo.blynkai.app/apple-health-mcp/)) |
 | 54 | `health-vietnam` | remote | Health Vietnam MCP | — | — | `(remote — no install; [docs](https://github.com/healthvietnam/healthvietnam.com))` |
+| 55 | `revenue-scout` | remote | Revenue Scout | — | OAuth | (remote, `opencode mcp auth revenue-scout`) |
 
 ## Notes
 
@@ -171,3 +172,5 @@ Search: Ctrl+F this file, or run `node scripts/mcp-manager.mjs search <query>`. 
   `https://api.incubator.blynkai.app/v1/health/mcp` — template `templates/telo-health.json`
 - **health-vietnam** (remote) — Free zero-auth remote MCP server exposing 37 evidence-based clinical & nutrition calculators (CKD-EPI 2021, HbA1c, FIB-4, WHO Asia-Pacific) in 8 languages. Non-diagnostic.  
   `https://healthvietnam.com/mcp` — template `templates/health-vietnam.json`
+- **revenue-scout** (remote) — Read saved prospect records and evidence in your Revenue Scout workspace.  
+  `https://revenuescout.ai/api/mcp` — template `templates/revenue-scout.json`

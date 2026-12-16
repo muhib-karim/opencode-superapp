@@ -1272,5 +1272,18 @@
     "envVars": [],
     "toolsPrefix": "health-vietnam_*",
     "install": "(remote — no install; [docs](https://github.com/healthvietnam/healthvietnam.com))"
+  },
+  {
+    "id": "revenue-scout",
+    "title": "Revenue Scout",
+    "description": "Read saved prospect records and evidence in your Revenue Scout workspace.",
+    "type": "remote",
+    "category": "Data",
+    "stacks": [],
+    "url": "https://revenuescout.ai/api/mcp",
+    "oauth": {},
+    "envVars": [],
+    "toolsPrefix": "revenue-scout_*",
+    "install": "(remote, `opencode mcp auth revenue-scout`)"
   }
 ]
