@@ -1213,6 +1213,28 @@
     "install": "uvx mcp-youtube-transcript"
   },
   {
+    "id": "podhoc",
+    "title": "Podhoc",
+    "description": "Quote and generate a private podcast from source material with a chosen language, duration and voice. Requires Podhoc Pro and a delegated key. Generation uses credits.",
+    "type": "remote",
+    "category": "Media",
+    "stacks": [],
+    "url": "https://api-ext.podhoc.com/v1/mcp",
+    "headers": {
+      "X-Api-Key": "{env:PODHOC_API_KEY}"
+    },
+    "oauth": false,
+    "envVars": [
+      {
+        "name": "PODHOC_API_KEY",
+        "required": true,
+        "desc": "Scoped Podhoc key from https://app.podhoc.com/account/api-access"
+      }
+    ],
+    "toolsPrefix": "podhoc_*",
+    "install": "Hosted service; setup guide: https://podhoc.com/integrations/ai-agents/"
+  },
+  {
     "id": "floo",
     "title": "floo",
     "description": "Deploy and host applications, inspect deploy status, and read app logs on floo.",
