@@ -19,6 +19,7 @@
 <p align="center"><b>Curated MCP servers and one-command stacks for OpenCode</b></p>
 
 <p align="center">
+  <a href="package.json"><img src="https://img.shields.io/badge/version-v1.0.0-blue" alt="Version v1.0.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/muhib-karim/opencode-superapp" alt="License: MIT"></a>
   <img src="https://img.shields.io/github/languages/top/muhib-karim/opencode-superapp" alt="Top language">
   <a href="https://github.com/muhib-karim/opencode-superapp/actions/workflows/ci.yml"><img src="https://github.com/muhib-karim/opencode-superapp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -324,7 +325,7 @@ npm run test:js
 ├── test/                    # node:test suites
 ├── install.sh / install.ps1 # one-click installers
 ├── opencode.example.json    # per-agent tool gating example
-├── .github/workflows/       # ci.yml (push, PR) and upstream.yml (weekly)
+├── .github/workflows/       # ci.yml, codeql.yml, release.yml and upstream.yml
 └── docs/                    # STACKS, FREE-MODELS, TROUBLESHOOTING, banner, demo
 ```
 

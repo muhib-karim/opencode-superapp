@@ -23,6 +23,21 @@
   "engines": {
     "node": ">=18"
   },
+  "files": [
+    "README.md",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "install.sh",
+    "install.ps1",
+    "opencode.example.json",
+    "registry.json",
+    "registry.md",
+    "schema/",
+    "scripts/",
+    "stacks/",
+    "templates/"
+  ],
   "scripts": {
     "superapp": "node scripts/mcp-manager.mjs stack superapp",
     "search": "node scripts/mcp-manager.mjs search",

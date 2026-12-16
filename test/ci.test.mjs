@@ -12,10 +12,16 @@ const pkg = JSON.parse(readFileSync(join(KIT, "package.json"), "utf8"));
 
 test("there is one CI workflow and it is not duplicated by another", () => {
   const names = workflows.map(([f]) => f).sort();
-  assert.deepEqual(names, ["ci.yml", "codeql.yml", "upstream.yml"]);
-  // only ci.yml and codeql.yml run on pushes and pull requests
-  const onPush = workflows.filter(([, text]) => /^ {2}(push|pull_request):/m.test(text)).map(([f]) => f).sort();
+  assert.deepEqual(names, ["ci.yml", "codeql.yml", "release.yml", "upstream.yml"]);
+  // only ci.yml and codeql.yml run on branch pushes and pull requests
+  const onPush = workflows
+    .filter(([f, text]) => f !== "release.yml" && /^ {2}(push|pull_request):/m.test(text))
+    .map(([f]) => f)
+    .sort();
   assert.deepEqual(onPush, ["ci.yml", "codeql.yml"]);
+  const rel = workflows.find(([f]) => f === "release.yml")[1];
+  assert.doesNotMatch(rel, /^ {2}pull_request:/m, "release.yml must not run on pull_request");
+  assert.match(rel, /^ {4}tags:/m, "release.yml must only trigger on version tags or workflow_dispatch");
 });
 
 test("every action is pinned to a full commit SHA with the version in a comment", () => {
@@ -33,7 +39,11 @@ test("workflows run with a read-only token and never on pull_request_target", ()
   for (const [file, text] of workflows) {
     assert.match(text, /^permissions:\n {2}contents: read$/m, `${file}: top-level permissions`);
     assert.doesNotMatch(text, /pull_request_target/, file);
-    assert.doesNotMatch(text, /^\s*(contents|actions|packages|id-token|pull-requests|issues):\s*write/m, `${file}: no write scopes`);
+    if (file === "release.yml") {
+      assert.doesNotMatch(text, /^\s*(actions|packages|id-token|pull-requests|issues):\s*write/m, `${file}: no non-contents write scopes`);
+    } else {
+      assert.doesNotMatch(text, /^\s*(contents|actions|packages|id-token|pull-requests|issues):\s*write/m, `${file}: no write scopes`);
+    }
     for (const [, block] of text.matchAll(/uses: actions\/checkout@[^\n]*\n((?:\s+.*\n)*?)(?=\s*- |\n)/g)) {
       assert.match(block, /persist-credentials: false/, `${file}: checkout must not persist credentials`);
     }
